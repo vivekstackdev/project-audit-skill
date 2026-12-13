@@ -1,0 +1,4 @@
+{
+  "note": "Intentional issues planted in this fixture. Auditing this folder with the skill should find at least SEC-001 (injection), SEC-002 (hard-coded example credential) and PRIV-001 (undisclosed localStorage).",
+  "expected_ids": ["SEC-001", "SEC-002", "PRIV-001"]
+}

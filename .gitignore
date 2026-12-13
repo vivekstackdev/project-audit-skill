@@ -1,0 +1,24 @@
+# dependencies / build output
+node_modules/
+dist/
+.next/
+__pycache__/
+*.pyc
+
+# environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+credentials*.json
+
+# local audit outputs belong in target projects, not here
+docs/audit/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

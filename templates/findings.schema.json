@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vivekstackdev/project-audit-skill/blob/main/templates/findings.schema.json",
+  "title": "Project Audit Findings",
+  "type": "object",
+  "required": ["project", "revision", "environment", "date", "findings"],
+  "properties": {
+    "project": { "type": "string" },
+    "revision": { "type": "string" },
+    "environment": { "type": "string" },
+    "date": { "type": "string", "format": "date" },
+    "verdict": { "enum": ["GO", "CONDITIONAL GO", "NO-GO", "not-assessed"] },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "id", "category", "severity", "confidence", "status", "title",
+        "affected", "evidence", "root_cause", "impact", "standard_ref",
+        "remediation", "verification"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]+-[0-9]+$" },
+        "category": { "type": "string" },
+        "severity": {
+          "enum": ["critical", "high", "medium", "low", "informational"]
+        },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "status": {
+          "enum": [
+            "verified",
+            "potential",
+            "false-positive",
+            "already-implemented-verified",
+            "fixed-verified",
+            "partially-fixed",
+            "blocked",
+            "not-applicable",
+            "not-tested"
+          ]
+        },
+        "title": { "type": "string" },
+        "affected": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "string" },
+        "root_cause": { "type": "string" },
+        "impact": { "type": "string" },
+        "standard_ref": { "type": "string" },
+        "remediation": { "type": "string" },
+        "verification": { "type": "string" },
+        "effort": { "type": "string" }
+      }
+    }
+  }
+}

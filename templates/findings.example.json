@@ -1,0 +1,41 @@
+{
+  "project": "example-web-app (fixture, not a real project)",
+  "revision": "fixture-001",
+  "environment": "local",
+  "date": "2026-12-14",
+  "verdict": "NO-GO",
+  "findings": [
+    {
+      "id": "SEC-001",
+      "category": "security",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "verified",
+      "title": "SQL injection via unsanitized id parameter",
+      "affected": ["src/app.js:42"],
+      "evidence": "Query built by string concatenation with req.query.id; reproduced with id=1 OR 1=1 returning all rows in the fixture test.",
+      "root_cause": "No parameterized queries; user input interpolated directly into SQL.",
+      "impact": "Full database read; authentication bypass possible.",
+      "standard_ref": "OWASP ASVS 5.3; OWASP CheatSheetSeries: SQL Injection Prevention",
+      "remediation": "Use parameterized queries/prepared statements for every user-influenced value; add regression test.",
+      "verification": "Re-run injection payloads; expect 400/no rows leaked and test suite green.",
+      "effort": "S"
+    },
+    {
+      "id": "PRIV-001",
+      "category": "privacy",
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "potential",
+      "title": "Privacy policy does not mention analytics storage",
+      "affected": ["localStorage usage in src/app.js", "missing /privacy disclosure"],
+      "evidence": "Code writes analytics identifiers to localStorage; published privacy page lists only account data.",
+      "root_cause": "Disclosure not updated when analytics was added.",
+      "impact": "Disclosure mismatch; consent/notice risk depending on jurisdiction.",
+      "standard_ref": "references/privacy-compliance.md (data inventory vs disclosure consistency)",
+      "remediation": "Update privacy page from the data inventory; confirm with qualified legal review.",
+      "verification": "Compare inventory table against published page line by line.",
+      "effort": "S"
+    }
+  ]
+}
