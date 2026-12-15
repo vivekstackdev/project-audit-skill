@@ -12,5 +12,6 @@ Use these templates as needed; populate with real evidence only. Save project-sp
 | `launch-checklist.md` | Pre-launch gate checklist |
 | `data-inventory.md` | Personal-data map used by the privacy module |
 | `progress-tracker.md` | Resumable cross-session progress tracker |
+| `project-context.md` | Per-project memory file (stack, DB pooling/replicas, Redis policy, backups, decisions) — copy to `docs/audit/PROJECT-CONTEXT.md` in the target project, fill once |
 
 Rules for every output: no secrets, credentials, personal data or customer data; redact before sharing. Mark untested areas "not tested" instead of implying coverage.
